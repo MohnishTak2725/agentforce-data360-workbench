@@ -1947,16 +1947,18 @@ const TRAINING_GUIDES_P2 = {
       title: 'Lab 9: Author Customer LTV Calculated Insight',
       objective: 'Write and deploy an ANSI SQL Calculated Insight that computes customer lifetime spend and total order count linked to Unified Individual.',
       deliverables: [
-        'Create a Calculated Insight `Customer_Spend_Metrics__cio`.',
-        'Write ANSI SQL joining UnifiedIndividual to SalesOrder.',
-        'Aggregate `Total_Spend__c` and `Order_Count__c`.',
-        'Verify query execution and inspect calculated values in Query Workspace.'
+        'Navigate to Calculated Insights ➔ New ➔ Select "Calculated Insight" (Batch / Spark) ➔ Select "Use SQL Insights Builder".',
+        'Configure Insight Name: `Customer_Spend_Metrics` (auto-assigns `__cio`) with business description.',
+        'Author ANSI SQL joining `UnifiedssotIndividualC360__dlm` and `ssot__Opportunity__dlm` ➔ Click "Check Syntax" (confirm "✔ Valid Syntax") ➔ Click "Activate".',
+        'On detail page, click action dropdown (▼) ➔ Click "Run Now" to trigger Apache Spark batch processing immediately.',
+        'Open Query Editor ➔ Workspace `Day9_Lab_Verification` ➔ Query `Customer_Spend_Metrics__cio` to inspect top lifetime spenders.'
       ]
     },
     cheat: {
       utterances: ['What is the lifetime spend and order count for this unified customer?'],
       snippets: [
-        { label: 'Calculated Insight ANSI SQL Boilerplate', code: 'SELECT UnifiedIndividual__dlm.ssot__Id__c as CustomerId__c, SUM(ssot__SalesOrder__dlm.ssot__GrandTotalAmount__c) as TotalRevenue__c, COUNT(ssot__SalesOrder__dlm.ssot__Id__c) as TotalOrders__c FROM UnifiedIndividual__dlm JOIN ssot__SalesOrder__dlm ON UnifiedIndividual__dlm.ssot__Id__c = ssot__SalesOrder__dlm.ssot__SoldToPartyId__c GROUP BY UnifiedIndividual__dlm.ssot__Id__c' }
+        { label: 'Verified ANSI SQL (Customer_Spend_Metrics__cio)', code: 'SELECT u.ssot__Id__c AS UnifiedCustomerId__c, SUM(o.ssot__TotalAmount__c) AS Total_Spend__c, COUNT(o.ssot__Id__c) AS Order_Count__c FROM UnifiedssotIndividualC360__dlm u JOIN ssot__Opportunity__dlm o ON u.ssot__PrimaryAccountId__c = o.ssot__CustomerAccountId__c GROUP BY u.ssot__Id__c' },
+        { label: 'Verification Query (Query Editor)', code: 'SELECT UnifiedCustomerId__c, Total_Spend__c, Order_Count__c FROM Customer_Spend_Metrics__cio ORDER BY Total_Spend__c DESC LIMIT 15' }
       ]
     }
   },
