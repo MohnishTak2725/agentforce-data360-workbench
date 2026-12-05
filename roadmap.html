@@ -1166,8 +1166,11 @@
         <p id="tm-subtitle" class="tm-subtitle">Session overview description goes here...</p>
       </div>
       <div class="tm-header-actions">
-        <a id="tm-download-ppt-btn" href="Day-1-Atlas-Reasoning-Engine.pptx" download="Day-1-Atlas-Reasoning-Engine.pptx" class="tm-action-btn" style="text-decoration:none;background:rgba(0,161,224,0.15);border-color:rgba(0,161,224,0.4);color:var(--brand);font-weight:700;" title="Download Day 1 PowerPoint Presentation (.pptx)">
+        <a id="tm-download-ppt-btn" href="Day-1-Atlas-Reasoning-Engine.pptx" download="Day-1-Atlas-Reasoning-Engine.pptx" class="tm-action-btn" style="text-decoration:none;background:rgba(0,161,224,0.15);border-color:rgba(0,161,224,0.4);color:var(--brand);font-weight:700;" title="Download PowerPoint Presentation (.pptx)">
           📥 Day 1 PPT
+        </a>
+        <a id="tm-download-ppt-btn-2" href="#" class="tm-action-btn" style="display:none;text-decoration:none;background:rgba(16,185,129,0.15);border-color:rgba(16,185,129,0.4);color:var(--accent);font-weight:700;" title="Download Second PowerPoint Presentation (.pptx)">
+          📥 PPT 2
         </a>
         <a id="tm-open-playbook-link" href="playbook.html?day=1" class="tm-action-btn" style="text-decoration:none;" title="Open in Full 11-Day Playbook View">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
@@ -2000,36 +2003,54 @@ function openTrainerGuide(dayNum) {
   document.getElementById('tm-duration').textContent = '⏱️ ' + guide.duration;
   document.getElementById('tm-title').textContent = 'Day ' + guide.num + ': ' + guide.title;
   document.getElementById('tm-subtitle').textContent = guide.summary;
-  document.getElementById('tm-day-indicator').textContent = 'Day ' + guide.num + ' of 20 (' + guide.target + ')';
+  document.getElementById('tm-day-indicator').textContent = 'Day ' + guide.num + ' of 11 (' + guide.target + ')';
   const pbLink = document.getElementById('tm-open-playbook-link'); if (pbLink) pbLink.href = 'playbook.html?day=' + dayNum;
   const pptBtn = document.getElementById('tm-download-ppt-btn');
+  const pptBtn2 = document.getElementById('tm-download-ppt-btn-2');
   const pptMap = {
-    1: { file: 'Day-1-Atlas-Reasoning-Engine.pptx', label: '📥 Day 1 PPT' },
-    2: { file: 'Day-2-Prompt-Builder-and-Grounding.pptx', label: '📥 Day 2 PPT' },
-    3: { file: 'Day-3-Prompt-Template-Engineering.pptx', label: '📥 Day 3 PPT' },
-    4: { file: 'Day-4-HandsOn-Sprint-Agent-Assembly.pptx', label: '⚡ Day 4 Hands-On Deck' },
-    5: { file: 'Day-5-Lab-1-Defense-and-Agent-Assembly.pptx', label: '🏆 Day 5 PPT (Gate 1)' },
-    6: { file: 'Day-6-Data-Ingestion-Pipelines-and-Connectors.pptx', label: '🌊 Day 6 PPT (Data Cloud)' },
-    7: { file: 'Day-7-Canonical-Customer-360-Data-Modeling.pptx', label: '🧬 Day 7 PPT (C360 Modeling)' },
-    8: { file: 'Day-8-Identity-Resolution-and-The-Golden-Record.pptx', label: '🪪 Day 8 PPT (Identity Resolution)' },
-    9: { file: 'Day-9-Calculated-Insights-Spark-vs-Flink.pptx', label: '📊 Day 9 PPT (Calculated Insights)' },
-    10: { file: 'Day-10-Data-Graphs-RAG-Zero-Copy-and-Apex-Actions.pptx', label: '⚡ Day 10 PPT (Data Graphs & Apex)' },
-    11: { file: 'Day-11-Security-Testing-Voice-Winter27-and-Capstone.pptx', label: "🏆 Day 11 PPT (Security, Winter \'27 & Capstone)" }
+    1: [{ file: 'Day-1-Atlas-Reasoning-Engine.pptx', label: '📥 Day 1 PPT' }],
+    2: [{ file: 'Day-2-Prompt-Builder-and-Grounding.pptx', label: '📥 Day 2 PPT' }],
+    3: [
+      { file: 'Day-3-Topics-and-Boundary-Engineering.pptx', label: '📥 Day 3 PPT (Topics)' },
+      { file: 'Day-3-Prompt-Template-Engineering.pptx', label: '📥 Day 3 PPT (Prompts)' }
+    ],
+    4: [
+      { file: 'Day-4-Agent-Actions-and-Apex-Invocables.pptx', label: '📥 Day 4 PPT (Apex)' },
+      { file: 'Day-4-HandsOn-Sprint-Agent-Assembly.pptx', label: '⚡ Day 4 Hands-On Deck' }
+    ],
+    5: [{ file: 'Day-5-Lab-1-Defense-and-Agent-Assembly.pptx', label: '🏆 Day 5 PPT (Gate 1)' }],
+    6: [{ file: 'Day-6-Data-Ingestion-Pipelines-and-Connectors.pptx', label: '🌊 Day 6 PPT (Data Cloud)' }],
+    7: [{ file: 'Day-7-Canonical-Customer-360-Data-Modeling.pptx', label: '🧬 Day 7 PPT (C360 Modeling)' }],
+    8: [{ file: 'Day-8-Identity-Resolution-and-The-Golden-Record.pptx', label: '🪪 Day 8 PPT (Identity Resolution)' }],
+    9: [{ file: 'Day-9-Calculated-Insights-Spark-vs-Flink.pptx', label: '📊 Day 9 PPT (Calculated Insights)' }],
+    10: [{ file: 'Day-10-Data-Graphs-RAG-Zero-Copy-and-Apex-Actions.pptx', label: '⚡ Day 10 PPT (Data Graphs & Apex)' }],
+    11: [{ file: 'Day-11-Security-Testing-Voice-Winter27-and-Capstone.pptx', label: "🏆 Day 11 PPT (Security, Winter '27 & Capstone)" }]
   };
+  const ppts = pptMap[dayNum] || [];
   if (pptBtn) {
-    if (pptMap[dayNum]) {
-      pptBtn.href = pptMap[dayNum].file;
-      pptBtn.download = pptMap[dayNum].file;
-      pptBtn.textContent = pptMap[dayNum].label;
+    if (ppts[0]) {
+      pptBtn.href = ppts[0].file;
+      pptBtn.download = ppts[0].file;
+      pptBtn.textContent = ppts[0].label;
       pptBtn.style.display = 'inline-flex';
     } else {
       pptBtn.style.display = 'none';
     }
   }
+  if (pptBtn2) {
+    if (ppts[1]) {
+      pptBtn2.href = ppts[1].file;
+      pptBtn2.download = ppts[1].file;
+      pptBtn2.textContent = ppts[1].label;
+      pptBtn2.style.display = 'inline-flex';
+    } else {
+      pptBtn2.style.display = 'none';
+    }
+  }
 
   // Navigation button states
   document.getElementById('tm-prev-btn').disabled = (dayNum <= 1);
-  document.getElementById('tm-next-btn').disabled = (dayNum >= 20);
+  document.getElementById('tm-next-btn').disabled = (dayNum >= 11);
 
   // Render Tabs
   // Tab 1: Timeline
@@ -2133,7 +2154,7 @@ function switchTmTab(tabKey, btn) {
 }
 
 function nextTrainerDay() {
-  if (currentTrainerDay < 20) {
+  if (currentTrainerDay < 11) {
     openTrainerGuide(currentTrainerDay + 1);
   }
 }

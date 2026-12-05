@@ -755,8 +755,11 @@
         </div>
       </div>
       <div class="day-action-btns">
-        <a href="Day-1-Atlas-Reasoning-Engine.pptx" download="Day-1-Atlas-Reasoning-Engine.pptx" class="nav-btn" id="hero-day1-ppt-btn" style="background:rgba(0,161,224,0.12);border-color:rgba(0,161,224,0.4);color:var(--brand);font-weight:700;" title="Download Day 1 PPT Deck">
+        <a href="Day-1-Atlas-Reasoning-Engine.pptx" download="Day-1-Atlas-Reasoning-Engine.pptx" class="nav-btn" id="hero-day1-ppt-btn" style="background:rgba(0,161,224,0.12);border-color:rgba(0,161,224,0.4);color:var(--brand);font-weight:700;" title="Download PowerPoint Deck">
           📥 Day 1 PPT Deck
+        </a>
+        <a href="#" class="nav-btn" id="hero-day1-ppt-btn-2" style="display:none;background:rgba(16,185,129,0.12);border-color:rgba(16,185,129,0.4);color:var(--accent);font-weight:700;" title="Download Second PowerPoint Deck">
+          📥 PPT 2
         </a>
         <button type="button" class="nav-btn" id="btn-prev-day" onclick="navDay(-1)">
           &larr; Previous Day
@@ -1674,7 +1677,7 @@ function selectPhase(phaseNum) {
     }
   }
   // Jump to first day of phase
-  const targetDay = (phaseNum - 1) * 5 + 1;
+  const phaseStartMap = { 1: 1, 2: 6, 3: 10 }; const targetDay = phaseStartMap[phaseNum] || 1;
   selectDay(targetDay);
 }
 
@@ -1689,7 +1692,7 @@ function selectDay(dayNum) {
   if (!g) return;
 
   // Update Phase tab
-  const phaseNum = Math.ceil(dayNum / 5);
+  const phaseNum = dayNum <= 5 ? 1 : (dayNum <= 9 ? 2 : 3);
   for (let p = 1; p <= 4; p++) {
     const tab = document.getElementById('tab-phase-' + p);
     if (tab) {
@@ -1738,34 +1741,52 @@ function selectDay(dayNum) {
 
   // Update PPT download buttons in Hero & Top Nav
   const heroPptBtn = document.getElementById('hero-day1-ppt-btn');
+  const heroPptBtn2 = document.getElementById('hero-day1-ppt-btn-2');
   const topPptBtn = document.getElementById('top-ppt-btn');
   const pptMap = {
-    1: { file: 'Day-1-Atlas-Reasoning-Engine.pptx', label: '📥 Day 1 PPT Deck' },
-    2: { file: 'Day-2-Prompt-Builder-and-Grounding.pptx', label: '📥 Day 2 PPT Deck' },
-    3: { file: 'Day-3-Prompt-Template-Engineering.pptx', label: '📥 Day 3 PPT Deck' },
-    4: { file: 'Day-4-HandsOn-Sprint-Agent-Assembly.pptx', label: '⚡ Day 4 Hands-On Deck' },
-    5: { file: 'Day-5-Lab-1-Defense-and-Agent-Assembly.pptx', label: '🏆 Day 5 PPT (Gate 1)' },
-    6: { file: 'Day-6-Data-Ingestion-Pipelines-and-Connectors.pptx', label: '🌊 Day 6 PPT (Data Cloud)' },
-    7: { file: 'Day-7-Canonical-Customer-360-Data-Modeling.pptx', label: '🧬 Day 7 PPT (C360 Modeling)' },
-    8: { file: 'Day-8-Identity-Resolution-and-The-Golden-Record.pptx', label: '🪪 Day 8 PPT (Identity Resolution)' },
-    9: { file: 'Day-9-Calculated-Insights-Spark-vs-Flink.pptx', label: '📊 Day 9 PPT (Calculated Insights)' },
-    10: { file: 'Day-10-Data-Graphs-RAG-Zero-Copy-and-Apex-Actions.pptx', label: '⚡ Day 10 PPT (Data Graphs & Apex)' },
-    11: { file: 'Day-11-Security-Testing-Voice-Winter27-and-Capstone.pptx', label: "🏆 Day 11 PPT (Security, Winter \'27 & Capstone)" }
+    1: [{ file: 'Day-1-Atlas-Reasoning-Engine.pptx', label: '📥 Day 1 PPT Deck' }],
+    2: [{ file: 'Day-2-Prompt-Builder-and-Grounding.pptx', label: '📥 Day 2 PPT Deck' }],
+    3: [
+      { file: 'Day-3-Topics-and-Boundary-Engineering.pptx', label: '📥 Day 3 PPT (Topics)' },
+      { file: 'Day-3-Prompt-Template-Engineering.pptx', label: '📥 Day 3 PPT (Prompts)' }
+    ],
+    4: [
+      { file: 'Day-4-Agent-Actions-and-Apex-Invocables.pptx', label: '📥 Day 4 PPT (Apex)' },
+      { file: 'Day-4-HandsOn-Sprint-Agent-Assembly.pptx', label: '⚡ Day 4 Hands-On Deck' }
+    ],
+    5: [{ file: 'Day-5-Lab-1-Defense-and-Agent-Assembly.pptx', label: '🏆 Day 5 PPT (Gate 1)' }],
+    6: [{ file: 'Day-6-Data-Ingestion-Pipelines-and-Connectors.pptx', label: '🌊 Day 6 PPT (Data Cloud)' }],
+    7: [{ file: 'Day-7-Canonical-Customer-360-Data-Modeling.pptx', label: '🧬 Day 7 PPT (C360 Modeling)' }],
+    8: [{ file: 'Day-8-Identity-Resolution-and-The-Golden-Record.pptx', label: '🪪 Day 8 PPT (Identity Resolution)' }],
+    9: [{ file: 'Day-9-Calculated-Insights-Spark-vs-Flink.pptx', label: '📊 Day 9 PPT (Calculated Insights)' }],
+    10: [{ file: 'Day-10-Data-Graphs-RAG-Zero-Copy-and-Apex-Actions.pptx', label: '⚡ Day 10 PPT (Data Graphs & Apex)' }],
+    11: [{ file: 'Day-11-Security-Testing-Voice-Winter27-and-Capstone.pptx', label: "🏆 Day 11 PPT (Security, Winter '27 & Capstone)" }]
   };
-  if (pptMap[dayNum]) {
-    if (heroPptBtn) {
-      heroPptBtn.href = pptMap[dayNum].file;
-      heroPptBtn.download = pptMap[dayNum].file;
-      heroPptBtn.textContent = pptMap[dayNum].label;
+  const ppts = pptMap[dayNum] || [];
+  if (heroPptBtn) {
+    if (ppts[0]) {
+      heroPptBtn.href = ppts[0].file;
+      heroPptBtn.download = ppts[0].file;
+      heroPptBtn.textContent = ppts[0].label;
       heroPptBtn.style.display = 'inline-flex';
+    } else {
+      heroPptBtn.style.display = 'none';
     }
-    if (topPptBtn) {
-      topPptBtn.href = pptMap[dayNum].file;
-      topPptBtn.download = pptMap[dayNum].file;
-      topPptBtn.textContent = pptMap[dayNum].label;
+  }
+  if (heroPptBtn2) {
+    if (ppts[1]) {
+      heroPptBtn2.href = ppts[1].file;
+      heroPptBtn2.download = ppts[1].file;
+      heroPptBtn2.textContent = ppts[1].label;
+      heroPptBtn2.style.display = 'inline-flex';
+    } else {
+      heroPptBtn2.style.display = 'none';
     }
-  } else {
-    if (heroPptBtn) heroPptBtn.style.display = 'none';
+  }
+  if (topPptBtn && ppts[0]) {
+    topPptBtn.href = ppts[0].file;
+    topPptBtn.download = ppts[0].file;
+    topPptBtn.textContent = ppts[0].label;
   }
 
   // Render Step Contents for this Day
